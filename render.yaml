@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: knc-erces
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_PASSWORD
+        sync: false
